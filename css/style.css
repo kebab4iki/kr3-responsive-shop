@@ -323,7 +323,7 @@ button { cursor: pointer; }
 .product-carousel .section-heading { align-items: center; gap: .5rem; }
 .product-carousel .section-heading h2 { font-size: clamp(1.55rem, 3.8vw, 3.1rem); }
 .product-carousel__track {
-  --carousel-visible: 1;
+  --carousel-visible: 2;
   --carousel-gap: clamp(.7rem, 1.4vw, 1.15rem);
   display: grid;
   grid-auto-flow: column;

@@ -30,7 +30,7 @@ const carouselPageSize = 5;
 
 function ProductCarousel({ id, title, trackLabel, items }) {
   const track = useRef(null);
-  const [visibleCount, setVisibleCount] = useState(1);
+  const [visibleCount, setVisibleCount] = useState(2);
   const [activeIndex, setActiveIndex] = useState(0);
   const lastIndex = Math.max(0, items.length - visibleCount);
   const pageCount = Math.ceil(items.length / carouselPageSize);

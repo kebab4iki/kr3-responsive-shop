@@ -124,8 +124,8 @@ export function Breadcrumbs({ links = [], current }) {
   );
 }
 
-const cardSizes = '(min-width: 1380px) 214px, (min-width: 1120px) 17vw, (min-width: 960px) 21vw, (min-width: 768px) 28vw, (min-width: 480px) 42vw, 86vw';
-const catalogSizes = '(min-width: 1380px) 360px, (min-width: 1280px) 26vw, (min-width: 1024px) 39vw, (min-width: 640px) 43vw, 86vw';
+const cardSizes = '(min-width: 1380px) 214px, (min-width: 1120px) 17vw, (min-width: 960px) 21vw, (min-width: 768px) 28vw, 43vw';
+const catalogSizes = '(min-width: 1380px) 360px, (min-width: 1280px) 26vw, (min-width: 1024px) 39vw, 43vw';
 const detailSizes = '(min-width: 1380px) 590px, (min-width: 900px) 44vw, 86vw';
 
 function showLoadedPhoto({ currentTarget: photo }) {

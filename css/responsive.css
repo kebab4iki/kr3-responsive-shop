@@ -34,7 +34,7 @@ img, video { display: block; max-width: 100%; height: auto; }
 .site-nav__link { padding-inline: .35rem; font-size: .8rem; }
 
 .hero__art { aspect-ratio: 656 / 586; }
-.products-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(.8rem, 1.7vw, 1.35rem); }
+.products-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.55rem, 1.7vw, 1.35rem); }
 .catalog-layout, .contacts-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -62,13 +62,31 @@ img, video { display: block; max-width: 100%; height: auto; }
   .site-header .brand__wordmark { width: 6rem; }
 }
 
+@media (width < 640px) {
+  .product-carousel__track { --carousel-gap: .55rem; }
+  .product-carousel__track .product-card__visual { aspect-ratio: 4 / 3; }
+  .product-card .product-card__body { padding: .6rem; text-align: start; }
+  .product-card .product-card__body :is(h2, h3) { font-size: clamp(.88rem, 3.6vw, 1.1rem); line-height: 1.2; }
+  .product-card__category { font-size: .73rem; }
+  .product-card__body p {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: .75rem;
+    line-height: 1.4;
+  }
+  .product-card .product-card__actions { flex-direction: column; align-items: stretch; gap: .35rem; padding-top: .3rem; }
+  .product-card .product-card__actions .button { min-height: 2.75rem; padding-inline: .35rem; font-size: .8rem; }
+  .product-card .product-card__actions strong { font-size: .98rem; }
+  .product-card > .favorite-toggle { inset: .35rem .35rem auto auto; }
+  .product-card > .product-badges { inset: .4rem 3.3rem auto .4rem; gap: .2rem; }
+  .product-card .product-badge { padding: .18rem .38rem; font-size: .67rem; }
+}
+
 @media (max-height: 480px) and (max-width: 1023px) and (orientation: landscape) {
   .site-header-slot { position: relative; }
   html { scroll-padding-top: .75rem; }
-}
-
-@media (min-width: 480px) {
-  .product-carousel__track { --carousel-visible: 2; }
 }
 
 @media (min-width: 480px) and (max-width: 1023px) {
@@ -76,7 +94,7 @@ img, video { display: block; max-width: 100%; height: auto; }
 }
 
 @media (min-width: 640px) {
-  .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .products-grid { gap: clamp(.8rem, 1.7vw, 1.35rem); }
   .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .contacts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
