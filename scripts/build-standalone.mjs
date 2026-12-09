@@ -23,10 +23,10 @@ if (!index || !script || !stylesheet || script.imports.length || script.dynamicI
 }
 
 const mime = {
-  jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp', mp4: 'video/mp4',
+  jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp', mp4: 'video/mp4', js: 'text/javascript', wasm: 'application/wasm',
 };
 const assets = {};
-for (const directory of ['images', 'media']) {
+for (const directory of ['images', 'media', 'wasm']) {
   const source = new URL(`public/${directory}/`, root);
   for (const filename of await readdir(source)) {
     if (/\.responsive-\d+\.webp$/.test(filename)) continue;

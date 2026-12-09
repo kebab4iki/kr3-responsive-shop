@@ -4,8 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build:wasm": "node scripts/build-wasm.mjs",
+    "predev": "npm run build:wasm",
     "dev": "vite",
-    "build": "vite build",
+    "prebuild": "npm run build:wasm",
+    "build": "vite build && vite build --ssr src/prerender.jsx --outDir .vite/ssr && node scripts/build-seo.mjs",
+    "prebuild:standalone": "npm run build:wasm",
     "build:standalone": "node scripts/build-standalone.mjs",
     "preview": "vite preview"
   },

@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { formatPrice, imageUrl, orderUrl, pageUrl, productUrl, storeContact } from './shop';
+import { formatPrice, imageUrl, pageUrl, productUrl, storeContact } from './shop';
+import { AddToCart, CartIcon, useCart } from './cart-state';
 import { responsiveSource, thumbnailUrl } from './responsive-image';
 import { FavoriteButton, HeartIcon } from './favorites';
 
@@ -17,6 +18,8 @@ export function Brand() {
 }
 
 export function Header({ page, compact }) {
+  const { quantities } = useCart();
+  const cartCount = [...quantities.values()].reduce((total, count) => total + count, 0);
   const active = page === 'category' ? 'catalog' : page === 'product' ? 'products' : page;
   return (
     <div className="site-header-slot">
@@ -39,9 +42,12 @@ export function Header({ page, compact }) {
               <HeartIcon />
               <span>Избранное</span>
             </a>
-            <a className="button button--outline" href={pageUrl('order')}
-              aria-current={['order', 'application'].includes(page) ? 'page' : undefined}>
-              Заявка
+            <a className="button button--outline header-cart" href={pageUrl('cart')}
+              aria-current={page === 'cart' ? 'page' : undefined}
+              aria-label={cartCount ? `Корзина, товаров: ${cartCount}` : 'Корзина'}>
+              <CartIcon />
+              <span className="header-cart__label">Корзина</span>
+              {cartCount > 0 && <span className="header-cart__count" aria-hidden="true">{cartCount > 99 ? '99+' : cartCount}</span>}
             </a>
           </div>
         </div>
@@ -71,6 +77,7 @@ export function Footer() {
             <ul className="site-footer__links">
               {nav.map(([id, label]) => <li key={id}><a href={pageUrl(id)}>{label}</a></li>)}
               <li><a href={pageUrl('favorites')}>Избранное</a></li>
+              <li><a href={pageUrl('cart')}>Корзина</a></li>
             </ul>
           </nav>
           <section aria-labelledby="footer-contacts">
@@ -201,8 +208,8 @@ export function ProductCard({ product, kind, titleTag = 'h3', fadePhoto = false 
   return (
     <article className="product-card">
       <a href={productUrl(product)} className={`product-card__visual product-card__visual--${product.id}${productVisualStyle(product)}`}
-        aria-label={product.giftValue ? undefined : `Подробнее о товаре «${product.name}»`}>
-        <ProductImage product={product} kind={kind} decorative fadeIn={fadePhoto} />
+        aria-label={product.image || product.giftValue ? undefined : `Подробнее о товаре «${product.name}»`}>
+        <ProductImage product={product} kind={kind} decorative={!product.image} fadeIn={fadePhoto} />
       </a>
       <ProductBadges product={product} />
       <FavoriteButton product={product} />
@@ -215,7 +222,7 @@ export function ProductCard({ product, kind, titleTag = 'h3', fadePhoto = false 
             <span>Цена</span>
             <strong>{formatPrice(product.price)}</strong>
           </div>
-          <a className="button button--quiet" href={orderUrl(product)} aria-label={`Заявка на товар «${product.name}»`}>Заявка</a>
+          <AddToCart product={product} />
         </div>
       </div>
     </article>

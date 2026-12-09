@@ -4,6 +4,7 @@ import { catalogProducts } from './catalog-data';
 export { formatPrice } from './product-tools';
 
 export const products = [...catalogProducts, ...originalProducts];
+export const productsById = new Map(products.map((product) => [product.id, product]));
 
 export const storeContact = {
   address: 'Пресненская наб., 2, ТРЦ Афимолл Сити, этаж 3',
@@ -13,7 +14,7 @@ export const storeContact = {
   email: 'info@example.com',
 };
 
-export const standalone = document.documentElement.hasAttribute('data-corekit-standalone');
+export const standalone = globalThis.document?.documentElement.hasAttribute('data-corekit-standalone') ?? false;
 
 export function assetUrl(path) {
   return globalThis.corekitAssets?.[path] ?? `${import.meta.env.BASE_URL}${path}`;
@@ -29,15 +30,18 @@ export function pageUrl(page, params) {
     query.set('page', page);
     return `?${query}`;
   }
+  if (import.meta.env.PROD) {
+    if (page === 'index' && !query.size) return './';
+    const id = query.get('id');
+    if (query.size === 1 && /^[a-z0-9-]+$/.test(id ?? '') && (page === 'product' || page === 'category')) {
+      return `${page}-${id}.html`;
+    }
+  }
   return `${page}.html${query.size ? `?${query}` : ''}`;
 }
 
 export function productUrl(product) {
   return pageUrl('product', { id: product.id });
-}
-
-export function orderUrl(product) {
-  return pageUrl('order', { product: product.name });
 }
 
 export function categoryUrl(id) {

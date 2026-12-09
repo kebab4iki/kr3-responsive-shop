@@ -1,0 +1,53 @@
+import { useEffect, useState } from 'react';
+import { Header, Footer } from './components';
+import { Home, Catalog, Category, AllProducts, Favorites, Product, Contacts } from './pages';
+import { CartPage } from './cart-page';
+import { CartProvider } from './cart-state';
+import { FavoritesProvider } from './favorites';
+import { useScrollReveal } from './scroll-reveal';
+import { FloatingTools } from './shop-assistant';
+
+const routes = {
+  index: Home, catalog: Catalog, products: AllProducts, favorites: Favorites,
+  category: Category, product: Product, cart: CartPage, contacts: Contacts,
+};
+
+export function resolveRoute(name, query) {
+  const detail = /^(product|category)-([a-z0-9-]+)$/.exec(name ?? '');
+  if (detail) {
+    const [, entry, id] = detail;
+    return { entry, query: new URLSearchParams({ id }) };
+  }
+  if (name === 'order' || name === 'application') return { entry: 'cart', query };
+  return { entry: Object.hasOwn(routes, name) ? name : 'index', query };
+}
+
+export function App({ entry, query }) {
+  const [compact, setCompact] = useState(false);
+  const [showTop, setShowTop] = useState(false);
+  const Content = routes[entry];
+  useScrollReveal();
+
+  useEffect(() => {
+    function updateChrome() {
+      setCompact(window.scrollY > 88);
+      setShowTop(window.scrollY > 450);
+    }
+    updateChrome();
+    window.addEventListener('scroll', updateChrome, { passive: true });
+    return () => window.removeEventListener('scroll', updateChrome);
+  }, []);
+
+  return (
+    <CartProvider>
+      <FavoritesProvider>
+        <Header page={entry} compact={compact} />
+        <main id="main" className={entry === 'index' ? 'page-main page-main--home' : 'container page-main'} tabIndex={-1}>
+          <Content query={query} />
+        </main>
+        <Footer />
+        <FloatingTools showTop={showTop} />
+      </FavoritesProvider>
+    </CartProvider>
+  );
+}

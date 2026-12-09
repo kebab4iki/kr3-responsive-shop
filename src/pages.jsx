@@ -1,20 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { Breadcrumbs, ProductBadges, ProductCard, ProductGallery } from './components';
+import { AddToCart } from './cart-state';
 import { FavoriteButton, useFavorites } from './favorites';
 import {
-  catalogProducts, categories, categoriesById, demoCategoryIds, featuredPhone, findCategory, newArrivals, popular, productVariants,
+  catalogProducts, categories, categoriesById, demoCategoryIds, findCategory, newArrivals, popular, productVariants,
 } from './catalog-data';
 import { catalogFilterOptions, defaultFilters, filterCatalog, filtersFromUrl } from './catalog-filters';
-import { iphone18Title } from './iphone-18-pro';
 import { HomeFaq } from './home-faq';
 import { HomeReviews } from './home-reviews';
 import { HomeShowcase } from './phone-hero';
 import { responsiveSource } from './responsive-image';
 import {
-  categoryUrl, formatPrice, imageUrl, orderUrl, pageUrl, products, productUrl, storeContact,
+  categoryUrl, formatPrice, imageUrl, pageUrl, productsById, productUrl, storeContact,
 } from './shop';
-
-const productsById = new Map(products.map((product) => [product.id, product]));
 
 export function Home() {
   return (
@@ -141,7 +139,6 @@ export function Category({ query }) {
   const title = category?.name ?? 'Категория не найдена';
   const ids = category?.ids ?? [category?.id];
   const items = catalogProducts.filter(({ categoryId }) => ids.includes(categoryId));
-  useEffect(() => { document.title = `${title} — Corekit`; }, [title]);
   return (
     <>
       <Breadcrumbs current={title} links={[[pageUrl('catalog'), 'Каталог']]} />
@@ -306,7 +303,6 @@ export function Product({ query }) {
   const product = productsById.get(query.get('id'));
   const title = product?.name ?? 'Товар не найден';
   const category = product && categoriesById.get(product.categoryId ?? demoCategoryIds[product.id]);
-  useEffect(() => { document.title = `${title} — Corekit`; }, [title]);
 
   return (
     <>
@@ -332,7 +328,7 @@ export function Product({ query }) {
                 </div>
                 <div className="product-purchase__actions">
                   <FavoriteButton product={product} />
-                  <a className="button button--primary" href={orderUrl(product)}>Оставить заявку</a>
+                  <AddToCart product={product} primary />
                 </div>
               </div>
             </div>
@@ -361,81 +357,6 @@ export function Product({ query }) {
   );
 }
 
-function Field({ id, label, wide, children }) {
-  return <div className={wide ? 'field order-form__wide' : 'field'}><label htmlFor={id}>{label}</label>{children}</div>;
-}
-
-const summaryFields = [
-  ['name', 'Имя'], ['email', 'Электронная почта'], ['phone', 'Телефон'], ['product', 'Товар'],
-  ['date', 'Дата'], ['type', 'Тип заявки'], ['comment', 'Комментарий'],
-];
-
-export function Order({ query }) {
-  const [summary, setSummary] = useState(null);
-  const dialog = useRef(null);
-  const requestedProduct = query.get('product');
-  const selected = requestedProduct === iphone18Title ? featuredPhone
-    : products.find(({ id, name }) => id === requestedProduct || name === requestedProduct);
-  useEffect(() => {
-    if (summary && !dialog.current.open) dialog.current.showModal();
-  }, [summary]);
-
-  return (
-    <>
-      <Breadcrumbs current="Заявка" />
-      <div className="page-heading">
-        <h1>Оставить заявку</h1>
-        <p>Выбери товар и заполни контактные данные. Форма работает в учебном режиме.</p>
-      </div>
-      <form className="order-form surface" onSubmit={(event) => {
-        event.preventDefault();
-        setSummary(Object.fromEntries(new FormData(event.currentTarget)));
-      }}>
-        <Field id="order-name" label="Имя *">
-          <input id="order-name" name="name" autoComplete="name" minLength={2} required placeholder="Ваше имя" />
-        </Field>
-        <Field id="order-email" label="Электронная почта *">
-          <input id="order-email" name="email" type="email" autoComplete="email" required placeholder="name@example.com" />
-        </Field>
-        <Field id="order-phone" label="Телефон *">
-          <input id="order-phone" name="phone" type="tel" autoComplete="tel" required placeholder="+7 999 123-45-67"
-            pattern={String.raw`[+0-9\(\) \-]{7,20}`} title="От 7 до 20 символов: цифры, пробелы, плюс, скобки и дефисы" />
-        </Field>
-        <Field id="order-product" label="Товар">
-          <select id="order-product" name="product" defaultValue={selected?.name ?? ''}>
-            <option value="">Не выбран</option>
-            {products.map(({ id, name }) => <option key={id} value={name}>{name}</option>)}
-          </select>
-        </Field>
-        <Field id="order-date" label="Удобная дата">
-          <input id="order-date" name="date" type="date" />
-        </Field>
-        <Field id="order-type" label="Тип заявки">
-          <select id="order-type" name="type"><option>Заказ товара</option><option>Консультация</option></select>
-        </Field>
-        <Field id="order-comment" label="Комментарий" wide>
-          <textarea id="order-comment" name="comment" rows={4} />
-        </Field>
-        <label className="order-form__wide consent"><input type="checkbox" name="agree" required /> Согласен на обработку данных *</label>
-        <div className="order-form__wide">
-          <button className="button button--primary" type="submit">Отправить заявку</button>
-        </div>
-      </form>
-      <dialog className="order-dialog" ref={dialog} aria-labelledby="order-confirmation-title"
-        aria-describedby="order-confirmation-description" onClose={() => setSummary(null)}>
-        <h2 id="order-confirmation-title">Заявка заполнена</h2>
-        <p id="order-confirmation-description">Данные показаны в учебном режиме и остаются в этой вкладке.</p>
-        <dl>
-          {summary && summaryFields.filter(([key]) => summary[key]).map(([key, label]) => (
-            <div key={key}><dt>{label}</dt><dd>{summary[key]}</dd></div>
-          ))}
-        </dl>
-        <form method="dialog"><button className="button button--primary" type="submit" autoFocus>Закрыть</button></form>
-      </dialog>
-    </>
-  );
-}
-
 export function Contacts() {
   return (
     <>
@@ -453,9 +374,9 @@ export function Contacts() {
           </address>
         </section>
         <section className="surface contact-panel">
-          <h2>Обратная связь</h2>
-          <p>Чтобы выбрать товар или задать вопрос о нём, заполни форму заявки.</p>
-          <a className="button button--primary" href={pageUrl('order')}>Перейти к форме</a>
+          <h2>Заказы</h2>
+          <p>Добавьте технику из каталога, чтобы рассчитать стоимость заказа и доставки.</p>
+          <a className="button button--primary" href={pageUrl('products')}>Перейти к товарам</a>
         </section>
       </div>
     </>

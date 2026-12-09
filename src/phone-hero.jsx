@@ -3,7 +3,8 @@ import { featuredPhone } from './catalog-data';
 import { iphone18Finishes, iphone18Title } from './iphone-18-pro';
 import { gamesAndGiftsId, giftCardType, gtaStandardId } from './new-catalog-products';
 import { responsiveSource } from './responsive-image';
-import { assetUrl, imageUrl, orderUrl, pageUrl, productUrl } from './shop';
+import { assetUrl, imageUrl, pageUrl, productUrl } from './shop';
+import { AddToCart } from './cart-state';
 
 const wideScreen = '(min-width: 768px)';
 const reducedMotion = '(prefers-reduced-motion: reduce)';
@@ -37,7 +38,7 @@ const slideTransition = 600;
 export function HomeShowcase() {
   const [slides, setSlides] = useState({ active: 0, previous: null });
   const { active, previous } = slides;
-  const [introComplete, setIntroComplete] = useState(() => matchMedia(reducedMotion).matches);
+  const [introComplete, setIntroComplete] = useState(() => globalThis.matchMedia?.(reducedMotion).matches ?? true);
   const [contentFocused, setContentFocused] = useState(false);
   const viewport = useRef(null);
   const currentSlide = useRef(null);
@@ -149,7 +150,7 @@ function PromoSlide({ promo }) {
 }
 
 function PhoneHero({ intro, showPoster }) {
-  const [wide] = useState(() => matchMedia(wideScreen).matches);
+  const [wide] = useState(() => globalThis.matchMedia?.(wideScreen).matches ?? false);
   const [posterReady, setPosterReady] = useState(false);
   const video = useRef(null);
 
@@ -215,7 +216,7 @@ function PhoneHero({ intro, showPoster }) {
         <div className="hero__footer-inner container">
           <p className="hero__finishes">{iphone18Finishes.join(' · ')}</p>
           <div className="hero__actions">
-            <a className="button button--primary" href={orderUrl(featuredPhone)}>Оформить заказ</a>
+            <AddToCart product={featuredPhone} primary />
             <a className="button button--outline" href={productUrl(featuredPhone)}>Подробнее</a>
           </div>
         </div>
