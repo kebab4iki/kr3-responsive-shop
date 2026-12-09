@@ -72,9 +72,10 @@ export function About() {
             <a className="button button--outline" href={pageUrl('contacts')}>Контакты</a>
           </div>
           <div>
-            <h3>Об учебном проекте</h3>
-            <p>Corekit создан как учебный интернет-магазин. Здесь можно пройти весь путь от поиска товара до подтверждения заказа.
-              Оплата и отправка контактных данных отключены.</p>
+            <h3>Связаться с нами</h3>
+            <p>По вопросам о товарах и заказах позвоните нам или напишите на почту.</p>
+            <a href={storeContact.phoneHref}>{storeContact.phone}</a>
+            <a href={`mailto:${storeContact.email}`}>{storeContact.email}</a>
           </div>
         </div>
       </section>
