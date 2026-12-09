@@ -9,9 +9,9 @@ export const productsById = new Map(products.map((product) => [product.id, produ
 export const storeContact = {
   address: 'Пресненская наб., 2, ТРЦ Афимолл Сити, этаж 3',
   hours: '10:00–22:00',
-  phone: '+7 (900) 000-00-00',
-  phoneHref: 'tel:+79000000000',
-  email: 'info@example.com',
+  phone: '+7(999) 916 45 50',
+  phoneHref: 'tel:+79999164550',
+  email: 'corekitmarket@gmail.com',
 };
 
 export const standalone = globalThis.document?.documentElement.hasAttribute('data-corekit-standalone') ?? false;

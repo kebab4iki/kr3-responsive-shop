@@ -75,7 +75,7 @@ export function catalogFilterOptions(category) {
 }
 
 export function filtersFromUrl(query) {
-  const category = findCategory(query.get('category'))?.id ?? defaultFilters.category;
+  const category = findCategory(query.get('category') ?? query.get('id'))?.id ?? defaultFilters.category;
   const options = catalogFilterOptions(category);
   const requestedBrand = query.get('brand')?.trim().toLocaleLowerCase('ru');
   const brand = options.brands.find((name) => name.toLocaleLowerCase('ru') === requestedBrand) ?? '';

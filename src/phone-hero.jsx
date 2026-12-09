@@ -23,12 +23,12 @@ const promos = [
   {
     id: 'gift', name: 'Подарочные карты', title: 'Подарочные карты',
     description: 'Свобода выбора в одном подарке',
-    action: 'Выбрать номинал', destination: 'products', params: { category: gamesAndGiftsId, type: giftCardType },
+    action: 'Выбрать номинал', destination: 'catalog', params: { category: gamesAndGiftsId, type: giftCardType },
   },
   {
     id: 'bork', name: 'BORK', title: 'Технологии как искусство',
     description: 'Новинки для вас и вашего дома',
-    action: 'Смотреть товары', destination: 'products', params: { brand: 'BORK' },
+    action: 'Смотреть товары', destination: 'catalog', params: { brand: 'BORK' },
   },
 ];
 const slideNames = [iphone18Title, ...promos.map(({ name }) => name)];

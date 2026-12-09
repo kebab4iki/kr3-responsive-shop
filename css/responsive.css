@@ -55,6 +55,11 @@ img, video { display: block; max-width: 100%; height: auto; }
   .catalog-filters__body:not(.catalog-filters__body--expanded) { display: none; }
   .catalog-filters__toggles label { min-height: 2.75rem; }
   .site-footer__inner { padding-bottom: 5.5rem; }
+  .site-footer__columns { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1.4rem clamp(.75rem, 4vw, 1.5rem); }
+  .site-footer__about { grid-column: 1 / -1; display: grid; justify-items: center; text-align: center; }
+  .site-footer__about .brand { justify-self: center; }
+  .site-footer__contact { padding-inline-start: 1.7rem; font-size: .85rem; }
+  .site-footer__icon { inset-block-start: .2rem; width: 1.35rem; height: 1.35rem; border-radius: .4rem; font-size: .85rem; transform: none; }
 }
 
 @media (max-width: 379px) {
@@ -95,11 +100,12 @@ img, video { display: block; max-width: 100%; height: auto; }
 
 @media (min-width: 640px) {
   .products-grid { gap: clamp(.8rem, 1.7vw, 1.35rem); }
-  .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .contacts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-visit__panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (min-width: 768px) {
+  .about-selection__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .home-showcase__slide { height: var(--banner-height); }
   .home-showcase__controls {
     position: absolute;
@@ -160,6 +166,7 @@ img, video { display: block; max-width: 100%; height: auto; }
 }
 
 @media (min-width: 900px) {
+  .about-hero { grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); align-content: center; align-items: center; }
   .cart-layout { grid-template-columns: minmax(0, 1fr) minmax(19rem, .6fr); }
   .page-main { padding-top: 1.55rem; }
   .page-main--home { padding-top: 0; }
@@ -175,7 +182,6 @@ img, video { display: block; max-width: 100%; height: auto; }
 
 @media (min-width: 1024px) {
   .header-favorites span, .header-cart__label { display: inline; }
-  .category-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .catalog-layout { grid-template-columns: minmax(13rem, 16rem) minmax(0, 1fr); align-items: start; }
   .catalog-filters { order: initial; position: sticky; top: 6rem; max-block-size: calc(100dvh - 7rem); overflow-y: auto; scrollbar-color: #8a647b #211922; }

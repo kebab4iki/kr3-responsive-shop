@@ -5,7 +5,7 @@ import { responsiveSource, thumbnailUrl } from './responsive-image';
 import { FavoriteButton, HeartIcon } from './favorites';
 
 const nav = [
-  ['index', 'Главная'], ['catalog', 'Каталог'], ['products', 'Все товары'], ['contacts', 'Контакты'],
+  ['index', 'Главная'], ['catalog', 'Каталог'], ['about', 'О нас'], ['contacts', 'Контакты'],
 ];
 
 export function Brand() {
@@ -20,7 +20,7 @@ export function Brand() {
 export function Header({ page, compact }) {
   const { quantities } = useCart();
   const cartCount = [...quantities.values()].reduce((total, count) => total + count, 0);
-  const active = page === 'category' ? 'catalog' : page === 'product' ? 'products' : page;
+  const active = page === 'category' || page === 'product' ? 'catalog' : page;
   return (
     <div className="site-header-slot">
       <header className={`site-header${compact ? ' site-header--compact' : ''}`} id="top">

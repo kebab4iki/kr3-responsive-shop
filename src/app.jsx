@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Header, Footer } from './components';
-import { Home, Catalog, Category, AllProducts, Favorites, Product, Contacts } from './pages';
+import { Home, Catalog, Category, Favorites, Product, Contacts } from './pages';
+import { About } from './about';
 import { CartPage } from './cart-page';
 import { CartProvider } from './cart-state';
 import { FavoritesProvider } from './favorites';
@@ -8,8 +9,8 @@ import { useScrollReveal } from './scroll-reveal';
 import { FloatingTools } from './shop-assistant';
 
 const routes = {
-  index: Home, catalog: Catalog, products: AllProducts, favorites: Favorites,
-  category: Category, product: Product, cart: CartPage, contacts: Contacts,
+  index: Home, catalog: Catalog, favorites: Favorites,
+  category: Category, product: Product, cart: CartPage, contacts: Contacts, about: About,
 };
 
 export function resolveRoute(name, query) {
@@ -19,6 +20,7 @@ export function resolveRoute(name, query) {
     return { entry, query: new URLSearchParams({ id }) };
   }
   if (name === 'order' || name === 'application') return { entry: 'cart', query };
+  if (name === 'products') return { entry: 'catalog', query };
   return { entry: Object.hasOwn(routes, name) ? name : 'index', query };
 }
 

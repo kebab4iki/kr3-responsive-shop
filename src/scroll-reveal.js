@@ -3,9 +3,10 @@ import { useLayoutEffect } from 'react';
 const targets = [
   '.page-heading', '.section-heading', '.product-card', '.product-carousel__footer',
   '.home-reviews h2', '.review-form', '.review-list__header', '.review-card',
-  '.home-faq h2', '.home-faq__item', '.category-tile', '.catalog-filters', '.empty-state',
+  '.home-faq h2', '.home-faq__item', '.catalog-filters', '.empty-state',
   '.product-gallery', '.product-overview__info', '.product-description > *',
-  '.order-form > *', '.contact-panel', '.site-footer__columns > *', '.site-footer__legal',
+  '.about-intro', '.about-hero__art', '.about-section-heading', '.about-selection__card', '.about-visit__panel',
+  '.contact-panel', '.site-footer__columns > *', '.site-footer__legal',
 ].join(', ');
 
 const pendingReveal = 'reveal-pending';

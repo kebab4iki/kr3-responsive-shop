@@ -9,9 +9,8 @@ import { catalogFilterOptions, defaultFilters, filterCatalog, filtersFromUrl } f
 import { HomeFaq } from './home-faq';
 import { HomeReviews } from './home-reviews';
 import { HomeShowcase } from './phone-hero';
-import { responsiveSource } from './responsive-image';
 import {
-  categoryUrl, formatPrice, imageUrl, pageUrl, productsById, productUrl, storeContact,
+  categoryUrl, formatPrice, pageUrl, productsById, productUrl, storeContact,
 } from './shop';
 
 export function Home() {
@@ -95,30 +94,10 @@ function ProductCarousel({ id, title, trackLabel, items }) {
           {items.map((product) => <ProductCard key={product.id} product={product} />)}
         </div>
         <div className="product-carousel__footer">
-          <a className="button button--outline" href={pageUrl('products')}>Все товары</a>
+          <a className="button button--outline" href={pageUrl('catalog')}>Каталог</a>
         </div>
       </div>
     </section>
-  );
-}
-
-export function Catalog({ query }) {
-  if (query.has('category') || query.has('id')) return <Category query={query} />;
-  return (
-    <>
-      <Breadcrumbs current="Каталог" />
-      <div className="page-heading"><h1>Каталог техники</h1></div>
-      <nav className="category-grid section" aria-label="Категории каталога">
-        {categories.map(({ id, name }) => (
-          <a key={id} className="category-tile" href={categoryUrl(id)}>
-            <img className="category-tile__art" src={imageUrl(`category-${id}.webp`)} srcSet={responsiveSource(`category-${id}.webp`)}
-              sizes="(min-width: 1380px) 310px, (min-width: 1024px) 23vw, (min-width: 640px) 30vw, 45vw"
-              alt="" loading="lazy" decoding="async" />
-            <h2>{name}</h2>
-          </a>
-        ))}
-      </nav>
-    </>
   );
 }
 
@@ -161,7 +140,7 @@ export function Favorites() {
         {items.length ? <CatalogGrid items={items} /> : (
           <div className="surface empty-state favorites-empty">
             <p>Нажмите на сердечко рядом с товаром, чтобы сохранить его здесь.</p>
-            <a className="button button--primary" href={pageUrl('products')}>Все товары</a>
+            <a className="button button--primary" href={pageUrl('catalog')}>Каталог</a>
           </div>
         )}
       </div>
@@ -169,9 +148,9 @@ export function Favorites() {
   );
 }
 
-export function AllProducts({ query }) {
+export function Catalog({ query }) {
   const [filters, setFilters] = useState(() => filtersFromUrl(query));
-  const [filtersOpen, setFiltersOpen] = useState(() => query.has('category') || query.has('brand'));
+  const [filtersOpen, setFiltersOpen] = useState(() => query.has('category') || query.has('id') || query.has('brand'));
   const options = catalogFilterOptions(filters.category);
   const filtered = filterCatalog(filters);
   const invalidPrice = filters.from !== '' && filters.to !== '' && Number(filters.from) > Number(filters.to);
@@ -188,8 +167,8 @@ export function AllProducts({ query }) {
 
   return (
     <>
-      <Breadcrumbs current="Все товары" links={[[pageUrl('catalog'), 'Каталог']]} />
-      <div className="page-heading"><h1>Все товары</h1></div>
+      <Breadcrumbs current="Каталог" />
+      <div className="page-heading"><h1>Каталог</h1></div>
       <div className="catalog-layout section">
         <aside className="catalog-filters surface" aria-label="Фильтры каталога">
           <h2 className="catalog-filters__title">Подбор товаров</h2>
@@ -350,7 +329,7 @@ export function Product({ query }) {
       ) : (
         <section className="section">
           <h1>{title}</h1>
-          <p><a className="button button--primary" href={pageUrl('products')}>Все товары</a></p>
+          <p><a className="button button--primary" href={pageUrl('catalog')}>Каталог</a></p>
         </section>
       )}
     </>
@@ -376,7 +355,7 @@ export function Contacts() {
         <section className="surface contact-panel">
           <h2>Заказы</h2>
           <p>Добавьте технику из каталога, чтобы рассчитать стоимость заказа и доставки.</p>
-          <a className="button button--primary" href={pageUrl('products')}>Перейти к товарам</a>
+          <a className="button button--primary" href={pageUrl('catalog')}>Перейти к товарам</a>
         </section>
       </div>
     </>

@@ -546,35 +546,6 @@ button { cursor: pointer; }
 .page-heading { margin-top: 1.2rem; }
 .page-heading p { color: var(--muted); margin-top: .75rem; }
 .surface { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
-.category-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.65rem, 1.6vw, 1.1rem); }
-.category-tile {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid #493646;
-  border-radius: var(--radius);
-  background: var(--surface);
-  text-decoration: none;
-}
-.category-tile:hover { border-color: #a46e83; color: #fff3fa; }
-.category-tile h2 {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: 3.55rem;
-  padding: .75rem clamp(.65rem, 1.2vw, 1rem);
-  border-top: 1px solid #493646;
-  background: inherit;
-  font-size: clamp(.95rem, 1.55vw, 1.22rem);
-  line-height: 1.2;
-}
-.category-tile__art {
-  width: 100%;
-  aspect-ratio: 1.26;
-  object-fit: cover;
-  background: #4c303e;
-}
 .catalog-filters { display: grid; gap: .9rem; padding: 1.1rem; min-width: 0; }
 .catalog-filters h2 { font-size: 1.26rem; }
 .catalog-filters__body { display: grid; gap: .9rem; min-width: 0; }
@@ -742,6 +713,46 @@ button { cursor: pointer; }
 .contact-panel address div { display: grid; }
 .contact-panel address span { color: var(--muted); font-size: .88rem; }
 
+.about-hero, .about-selection, .about-visit {
+  display: grid;
+  align-content: center;
+  gap: clamp(1.3rem, 4vw, 3.5rem);
+  min-block-size: 94svh;
+}
+.about-hero { min-block-size: calc(100svh - var(--header-size)); }
+.about-intro, .about-section-heading { display: grid; justify-items: start; gap: .9rem; }
+.about-intro h1 { font-size: clamp(3rem, 8.5vw, 7rem); }
+.about-intro p, .about-section-heading p { max-inline-size: 62ch; color: var(--muted); }
+.about-intro .about-lead { max-inline-size: 27ch; color: #f9edf4; font-size: clamp(1.3rem, 3.1vw, 2.45rem); line-height: 1.19; }
+.about-intro .button { margin-top: .2rem; }
+.about-hero__art {
+  overflow: hidden;
+  border: 1px solid #71465f;
+  border-radius: clamp(1.3rem, 3vw, 2.4rem);
+  background: #39212f;
+  box-shadow: 0 1.5rem 5rem #5b263b40;
+}
+.about-hero__art img { inline-size: 100%; aspect-ratio: 382 / 339; object-fit: cover; }
+.about-selection, .about-visit { border-top: 1px solid var(--line); }
+.about-section-heading h2 { font-size: clamp(1.95rem, 5vw, 4rem); }
+.about-selection__grid { display: grid; gap: clamp(.9rem, 2vw, 1.55rem); }
+.about-selection__card { display: flex; flex-direction: column; min-inline-size: 0; overflow: hidden; }
+.about-selection__card img { inline-size: 100%; aspect-ratio: 1.75; object-fit: cover; }
+.about-selection__card > div { display: grid; flex: 1; align-content: start; gap: .65rem; padding: clamp(1rem, 2vw, 1.6rem); }
+.about-selection__card h3, .about-visit__panel h3 { font-size: clamp(1.25rem, 2vw, 1.7rem); }
+.about-selection__card p, .about-visit__panel p { color: var(--muted); }
+.about-selection__card a { color: var(--accent); justify-self: start; }
+.about-selection__card a:hover { color: #ffe0ed; }
+.about-visit__panel {
+  display: grid;
+  gap: clamp(1.35rem, 5vw, 4rem);
+  padding: clamp(1rem, 4vw, 3rem);
+  background: linear-gradient(130deg, #2f1e2d, var(--surface) 72%);
+}
+.about-visit__panel > div { display: grid; justify-items: start; align-content: start; gap: .65rem; }
+.about-visit__panel p { max-inline-size: 50ch; }
+.about-visit__panel .button { margin-top: .2rem; }
+
 .site-footer { border-top: 1px solid var(--line); background: #17131a; }
 .site-footer__columns { display: grid; gap: 1.75rem; }
 .site-footer__columns > * { min-width: 0; }
@@ -786,6 +797,7 @@ button { cursor: pointer; }
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: .875rem;
+  text-align: center;
 }
 .floating-tools {
   --tools-edge: clamp(.75rem, 2vw, 1.45rem);
@@ -898,7 +910,7 @@ button { cursor: pointer; }
 
 @media (hover: hover) and (pointer: fine) {
   .surface:hover { border-color: #5f4959; }
-  .product-card:hover, .category-tile:hover { border-color: #a46e83; background-color: #231a24; }
+  .product-card:hover { border-color: #a46e83; background-color: #231a24; }
   .home-faq__item:hover { border-color: #805568; background-color: #211922; }
   .product-gallery__thumbs button:not([aria-pressed="true"]):hover { border-color: #ad7188; }
 }
@@ -926,11 +938,11 @@ button { cursor: pointer; }
   .site-nav__link, .home-faq__item summary, .breadcrumbs a, .site-footer a, .product-card__body a:not(.button), .product-overview__spec-link {
     transition: color .22s, background-color .22s, text-decoration-color .22s;
   }
-  .button, .product-gallery__thumbs button, .product-variants a, .product-card, .category-tile {
+  .button, .product-gallery__thumbs button, .product-variants a, .product-card {
     transition: transform .28s var(--motion-ease), box-shadow .28s var(--motion-ease),
       color .22s, background-color .22s, border-color .22s;
   }
-  .product-card__visual picture img, .category-tile__art, .gift-card-art { transition: scale .48s var(--motion-ease); }
+  .product-card__visual picture img, .gift-card-art { transition: scale .48s var(--motion-ease); }
   .product-card__visual img[data-fade-in] { transition: opacity .22s ease-out, scale .48s var(--motion-ease); }
   .product-card__visual img[data-fade-in]:not([data-photo-ready]) { opacity: 0; }
   .back-to-top {
@@ -943,11 +955,10 @@ button { cursor: pointer; }
   .favorite-toggle, .assistant-panel__send { transition: background-color .2s, border-color .2s, color .2s; }
 
   @media (hover: hover) and (pointer: fine) {
-    .category-tile:hover, .products-grid .product-card:hover {
+    .products-grid .product-card:hover {
       box-shadow: 0 .75rem 1.45rem #0006;
     }
     .product-card:hover .product-card__visual picture img, .product-card:hover .gift-card-art,
-    .category-tile:hover .category-tile__art { scale: 1.05; }
     .product-gallery__thumbs button:hover, .product-variants a:hover { transform: translateY(-2px); }
     .button:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 .35rem .9rem #0005; }
     .back-to-top:enabled:hover { translate: 0 -.2rem; }

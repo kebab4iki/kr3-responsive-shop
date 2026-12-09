@@ -51,7 +51,7 @@ export function CartPage() {
         <div className="section">
           <div className="surface empty-state favorites-empty">
             <p>В корзине пока нет товаров.</p>
-            <a className="button button--primary" href={pageUrl('products')}>Перейти к товарам</a>
+            <a className="button button--primary" href={pageUrl('catalog')}>Перейти к товарам</a>
           </div>
         </div>
       ) : (

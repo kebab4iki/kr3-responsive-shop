@@ -6,7 +6,7 @@ const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[char]);
 const json = (value) => JSON.stringify(value).replaceAll('<', '\\u003c');
-const names = ['index', 'catalog', 'products', 'contacts', 'favorites', 'cart', 'category', 'product'];
+const names = ['index', 'catalog', 'about', 'contacts', 'favorites', 'cart', 'category', 'product'];
 const templates = new Map(await Promise.all(names.map(async (entry) => [
   entry, await readFile(new URL(`${entry}.html`, dist), 'utf8'),
 ])));

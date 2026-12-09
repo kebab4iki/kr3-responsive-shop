@@ -8,8 +8,8 @@ const defaultImage = image('iphone-lineup-studio-1280.webp');
 
 const pageDetails = {
   index: ['Corekit — каталог электроники и техники', 'Corekit — учебный каталог электроники и техники. Сравните смартфоны, ноутбуки, игровые консоли и технику для дома.'],
-  catalog: ['Каталог техники — Corekit', 'Категории товаров Corekit: смартфоны и планшеты, наушники, мониторы, игровые консоли, кофемашины и другая техника.'],
-  products: ['Все товары и цены — Corekit', 'Полный список товаров Corekit с ценами и характеристиками. Подберите технику по категории, бренду, стоимости и параметрам.'],
+  catalog: ['Каталог техники и цены — Corekit', 'Каталог Corekit с ценами и характеристиками. Подберите смартфон, ноутбук, консоль или технику для дома по категории, бренду и стоимости.'],
+  about: ['О нас — Corekit', 'О Corekit, учебном магазине техники для работы, учёбы и дома. Что есть в каталоге, как выбрать товар и где найти контакты магазина.'],
   contacts: ['Контакты и адрес — Corekit', 'Адрес Corekit: Москва, Пресненская набережная, 2, ТРЦ Афимолл Сити, 3 этаж. Режим работы с 10:00 до 22:00.'],
   favorites: ['Избранное — Corekit', 'Товары Corekit, сохранённые в избранном.'],
   cart: ['Корзина — Corekit', 'Корзина Corekit с расчётом стоимости товаров и доставки.'],
@@ -78,13 +78,13 @@ export function getSeo(entry, query = new URLSearchParams()) {
   const canonical = entry === 'index' ? siteUrl : absoluteUrl(`${entry}.html`);
   const structured = entry === 'index'
     ? [{ '@type': 'WebSite', name: 'Corekit', url: siteUrl, inLanguage: 'ru' }]
-    : [breadcrumbs([[{ catalog: 'Каталог', contacts: 'Контакты', products: 'Все товары' }[entry], canonical]])];
+    : [breadcrumbs([[{ catalog: 'Каталог', contacts: 'Контакты', about: 'О нас' }[entry], canonical]])];
   return { ...defaults, index: true, canonical, structured };
 }
 
 export function seoPages() {
   return [
-    ...['index', 'catalog', 'products', 'contacts', 'favorites', 'cart', 'category', 'product'].map((entry) => ({
+    ...['index', 'catalog', 'about', 'contacts', 'favorites', 'cart', 'category', 'product'].map((entry) => ({
       entry, filename: `${entry}.html`, query: new URLSearchParams(),
     })),
     ...[...categories.map(({ id }) => ['category', id]), ...products.map(({ id }) => ['product', id])].map(([entry, id]) => ({
